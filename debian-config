@@ -1,0 +1,447 @@
+# Debian Config
+#### - Boot Loader (GRUB)
+#### - File System (ext4) - 1 GiB
+#### - Change the name of the desktop:
+```
+sudo hostnamectl set hostname fedora
+```
+--------------------------------------------------------------------------  
+## Desktop Environment (KDE Plasma)
+| Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 🟩 Plasma Desktop | 🟩 Plasma Login Manager | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
+
+#### - Install KDE Plasma packages:
+```
+sudo dnf install plasma-desktop plasma-login-manager dolphin kio-admin kscreen plasma-nm plasma-pa kde-gtk-config
+```
+#### - Enable KDE Plasma:
+```
+sudo systemctl set-default graphical.target
+```
+#### - Enable Plasma Login Manager:
+```
+sudo systemctl enable plasmalogin
+```
+## System configurations
+#### - Apply a custom theme to GRUB menu
+- Create a "themes" directory in /boot/grub2 directory
+  ```
+  sudo mkdir -p /boot/grub2/themes/
+  ```
+- [Download](https://github.com/thesoundsofasun/fedora-everything-config/tree/main/boot/grub2/themes/grub-theme) and copy a theme to /boot/grub2/themes
+  ```
+  sudo cp -r grub-theme /boot/grub2/themes/
+  ```
+- Edit grub configuration file
+  ```
+  sudo nano /etc/default/grub
+  ```
+- Copy and paste config from [grub](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/default/grub)
+- Rebuild the GRUB Configuration
+  ```
+  sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+  ```
+#### - Disable core dumps (/var/lib/systemd/coredump/)
+- Create and edit coredump.conf file in /etc/systemd (activates after restart)
+  ```
+  sudo nano /etc/systemd/coredump.conf
+  ```
+- Copy and paste config from [coredump.conf](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/systemd/coredump.conf)
+- Restart to apply changes
+  ```
+  sudo systemctl daemon-reload
+  ```
+#### - Limit journald disk usage to 250 mbs
+- Create and edit journald.conf file in /etc/systemd (activates after restart)
+  ```
+  sudo nano /etc/systemd/journald.conf
+  ```
+- Copy and paste config from [journald.conf](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/systemd/journald.conf)
+- Restart to apply changes
+  ```
+  sudo systemctl restart systemd-journald
+  ```
+#### - Process Optimization
+- Disable kwallet background process by changing [kwallet configuration](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.config/kwalletrc)
+  ```
+  nano ~/.config/kwallet.rc
+  ```
+- Remove speech-dispatcher (Screen Reader)
+  ```
+  sudo dnf remove speech-dispatcher
+  ```
+--------------------------------------------------------------------------
+## Package Managers
+| Color | Package Manager |
+| :--- | :--- |
+|🟩|DNF Packages|
+|🟦|Flatpak Packages|
+|🟪|Standalone Binaries|
+#### - DNF
+- [Add RPM Fusion Repository (free and nonfree)](https://rpmfusion.org/Configuration)
+
+#### - 🟩 Flatpak
+- Install Flatpak
+  ```
+  sudo dnf install flatpak
+  ```
+- Enable Flathub Repository
+  ```
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  ```
+- Enable Flathub Repository for user folder
+  ```
+  flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  ```  
+#### - Manage Packages
+- Remove unused DNF dependencies
+  ```
+  sudo dnf autoremove
+  ```
+- Clean DNF cache
+  ```
+  sudo dnf clean all
+  ```
+- Remove unused Flatpak runtimes
+  ```
+  flatpak uninstall --unused
+  ```
+- Remove Flatpak user data  
+  ```
+  flatpak uninstall --unused --delete-data
+  ```
+- Repair Flatpak installations
+  ```
+  flatpak repair
+  ```
+--------------------------------------------------------------------------
+## Compatibility
+#### - 🟩 AppImage support - "fuse" and "fuse-libs"
+```
+sudo dnf install fuse fuse-libs
+```
+#### - 🟩 HEIC/HEIF formats support
+```
+sudo dnf install libheif-freeworld qt-heif-image-plugin
+```
+#### - Multimedia formats support
+- Swap FFMPEG free with FFMPEG full (RPM)
+  ```
+  sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+  ```
+--------------------------------------------------------------------------
+## CLI Tools
+#### - 🟩 btop++ (System Resource Monitoring)
+```
+sudo dnf install btop
+```
+#### - 🟩 Fastfetch (System Information)
+```
+sudo dnf install fastfetch
+```
+- Generate Fastfetch config
+  ```
+  fastfetch --gen-config
+  ```
+- Edit [Fastfetch config](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.config/fastfetch/config.jsong) 
+  ```
+  nano ~/.config/fastfetch/config.jsonc
+  ```
+#### - 🟩 Genisoimage (ISO Imaging Software)
+```
+sudo dnf install genisoimage
+```
+- Usage:
+  ```
+  genisoimage -o output_image.iso /path/to/directory
+  ```
+#### - 🟩 Pipewire Utilities (Pipewire Sample Rate and Buffer Size Manager) ([KDE UI Widget to manage it](https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6))
+  ``` 
+  sudo dnf install pipewire-utils
+  ```
+#### - 🟩 Tar (CLI Archive Manager)
+  ```
+  sudo dnf install tar
+  ```
+## Graphics
+#### - 🟩 Blender (3D Redactor)
+```
+sudo dnf install blender
+```
+#### - 🟩 GIMP (Image Editor) (Will be replaced with Photocraft)
+```
+sudo dnf install gimp
+```
+ - Download [GIMP config](https://github.com/thesoundsofasun/gimp-config/tree/main/.config/GIMP/3.2) and drop it in ~/.config/GIMP/3.2
+ - Download [org.gimp.GIMP.desktop](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/applications/org.gimp.GIMP.desktop) and drop it in ~/.local/share/applications directory and make it executable
+   ```
+   chmod +x ~/.local/share/applications/org.gimp.GIMP.desktop
+   ```
+#### - 🟩 G'MIC (GIMP Plugin and Standalone versions) (Image Filters) (Will be removed)
+```
+sudo dnf install gmic-gimp
+```
+#### - 🟩 Inkscape (Vector Graphics) (Will be replaced with Vectorcraft)
+```
+sudo dnf install inkscape
+```
+## Internet
+#### - 🟩 Firefox (Web Browser)
+```
+sudo dnf install firefox
+```
+## Multimedia
+#### - 🟩 Dragon Player (Video Player)
+```
+sudo dnf install dragon
+```
+#### - 🟩 Elisa (Music Player)
+```
+sudo dnf install elisa
+```
+#### - 🟩 Gwenview (Image Viewer)
+```
+sudo dnf install gwenview
+```
+
+## Music Production
+#### - Real-Time Kernel Audio System Configuration:
+Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** terminal script to check kernel configurations
+ - Fix Group Limits & RT Priorities:
+   ```
+   sudo usermod -a -G audio $USER
+   printf '@audio - rtprio 95\n@audio - memlock unlimited\n' | sudo tee /etc/security/limits.d/99-audio.conf
+   ```
+ - Fix Preempt RT & Spectre/Meltdown Mitigations
+   ```
+   sudo grubby --update-kernel=ALL --args="threadirqs preempt=full mitigations=off"
+   ```
+ - Fix Power Management (/dev/cpu_dma_latency)
+   ```
+   echo 'KERNEL=="cpu_dma_latency", MODE="0666"' | sudo tee /etc/udev/rules.d/99-cpu-dma-latency.rules
+   ```
+ - Reboot to apply changes
+ 
+
+#### - 🟪 Reaper (DAW)
+ - [INSTALL](https://www.reaper.fm/) Reaper from the official web-site
+ - Extract "REAPER" folder from downloaded archive into ~/.opt
+ - Download [reaper-portable.sh](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.opt/REAPER/reaper-portable.sh) and drop it in ~/.opt/REAPER directory and make it executable
+   ```
+   chmod +x ~/.opt/REAPER/reaper-portable.sh
+   ``` 
+ - Download [REAPER.png](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/icons/REAPER.png) desktop icon and drop it in ~/.local/share/icons directory
+ - Download [cockos-reaper.desktop](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/applications/cockos-reaper.desktop) and drop it in ~/.local/share/applications directory and make it executable
+   ```
+   chmod +x ~/.local/share/applications/cockos-reaper.desktop
+   ```
+#### - VST Plugin Portable Environment Setup
+ - Create directories for vst plugins
+   ```
+   mkdir -p ~/.vst/home/plugins/.vst3
+   ```
+#### - Yabridge Portable Environment Setup (experimental)
+- Install wine packages
+  ```
+  sudo dnf install wine wine-mono winetricks
+  ```
+- [Download yabridge](https://github.com/robbert-vdh/yabridge/releases/tag/5.1.1) extract archive into ~/.vst/home/plugins/.local/share and make "yabridgectl" executable
+  ```
+  chmod +x ~/.vst/home/plugins/.local/share/yabridge/yabridgectl
+  ```
+- [Download vst-shell](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/bin/vst-shell) drop it in ~/.local/bin, add it to the PATH and make it executable
+  ```
+  mkdir -p ~/.local/bin
+  export PATH="$HOME/.local/bin:$PATH"
+  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+  chmod +x ~/.local/bin/vst-shell
+  ```
+- Run wine with vst-shell.sh to install a plugins
+  ```
+  vst-shell wine ~/Downloads/installer.exe
+  ```
+- Add VST3 folder path to yabridge
+  ```
+  vst-shell yabridgectl add "$HOME/.vst/home/plugins/.wine/drive_c/Program Files/Common Files/VST3"
+  ```
+- Run yabridgectl with vst-shell.sh to sync plugins with the host
+  ```
+  vst-shell yabridgectl sync
+  ```
+- Run winecfg with vst-shell.sh and set Graphics to "Emulate a virtual desktop" with desktop size "1900x1060"
+  ```
+  vst-shell winecfg
+  ```
+ #### - 🟪 VCV Rack (Virtual Modular Synthesizer)
+ - [INSTALL](https://vcvrack.com/Rack) VCV Rack 2 from the official web-site
+ - Install Zenity package
+   ```
+   sudo dnf install zenity
+   ```
+ - Extract "Rack2Free" folder from downloaded archive into ~/.opt
+ - Download [rack-portable.sh](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.opt/Rack2Free/rack-portable.sh) and drop it in ~/.opt/Rack2Free directory and make it executable
+     ```
+     chmod +x ~/.opt/Rack2Free/rack-portable.sh
+     ```
+ - Download [Rack2.png](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/icons/Rack2.png) desktop icon and drop it in ~/.local/share/icons directory
+ - Download [Rack2.desktop](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/applications/Rack2.desktop) and drop it in ~/.local/share/applications directory and make it executable
+   ```
+   chmod +x ~/.local/share/applications/Rack2.desktop
+   ```
+## Office
+#### - 🟩 OnlyOffice (Office Suite) (Will be replaced by Artcraft Office apps)
+- Add OnlyOffice repository
+  ```
+  sudo dnf install https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
+  ```
+- Install OnlyOffice
+  ```
+  sudo dnf install onlyoffice-desktopeditors -y
+  ```
+## Text Editors
+#### - 🟩 KWrite (GUI Text Editor)
+```
+sudo dnf install kwrite
+```
+## Utilities
+#### - 🟩 Ark (Archive Manager)
+```
+sudo dnf install ark
+```
+#### - 🟦 Local Send (File Sharing) (Flatpak (Flathub))
+```
+flatpak install flathub org.localsend.localsend_app
+```
+- Download [LocalSend.svg](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/icons/LocalSend.svg) desktop icon and drop it in ~/.local/share/icons directory
+- Download [org.localsend.localsend_app.desktop](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/applications/org.localsend.localsend_app.desktop) and drop it in ~/.local/share/applications directory and make it executable
+   ```
+   chmod +x ~/.local/share/applications/org.localsend.localsend_app.desktop
+   ```
+- Open Firewall ports for 53317/tcp and 53317/udp
+  ```
+  sudo firewall-cmd --permanent --add-port=53317/udp
+  sudo firewall-cmd --permanent --add-port=53317/tcp
+  sudo firewall-cmd --reload
+  ```
+
+#### - 🟩 KeePassXC - (Password manager)
+```
+sudo dnf install keepassxc
+```
+#### - 🟩 Konsole (Terminal Emulator)
+```
+sudo dnf install konsole
+```
+#### - 🟩 qBittorrent (Torrent Downloader)
+```
+sudo dnf install qbittorrent
+```
+#### - 🟩 qpwgraph (Pipewire Graph Manager)
+```
+sudo dnf install qpwgraph
+```
+#### - 🟩 Spectacle - (Screenshot Application)
+```
+sudo dnf install spectacle
+```
+## Virtualization
+| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Virtual Screen Viewer |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 virt-viewer |
+```
+sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-client virt-manager virt-install virt-viewer
+```
+- Start libvirt daemon (Virtualization Daemon)
+  ```
+  sudo systemctl enable --now libvirtd
+  ```
+- Add user to the security group
+  ```
+  sudo usermod -aG libvirt $USER
+  ```
+- Reload terminal groups to apply changes
+  ```
+  newgrp libvirt
+  ```
+- #### Windows 11
+- [Download Windows 11 LTSC](https://buzzheavier.com/2gtemvaqgfm3) ISO from MAS
+- Open CMD Shift + F10 and use OOBE\BYPASSNRO command to bypass Microsoft Account login.
+- [Download virtio-win.iso](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.302-1) to integrate it with the host
+  - Add virtio-win.iso in the CD-ROM section of Virtual Machine Manager so it will appear in guest system and run virtio-win-gt-x64.msi installer
+- [Download winfsp.msi](https://github.com/winfsp/winfsp/releases) inside of Windows VM to allow shared folders with the host
+  - Configure virtual machine settings by pressing "Add Hardware" -> "Filesystem home" and copy this XML code (Modifying XML should be allowed)
+    ```
+    <filesystem type="mount" accessmode="passthrough">
+      <driver type="virtiofs"/>
+      <binary path="/usr/libexec/virtiofsd"/>
+      <source dir="/home"/>
+      <target dir="home"/>
+      <alias name="fs0"/>
+      <address type="pci" domain="0x0000" bus="0x05" slot="0x00" function="0x0"/>
+    </filesystem>
+    ```
+- [Dowload spice-guest-tools-latest.exe](https://www.spice-space.org/download.html) (Under Windows binaries section)
+  - Configure virtual machine settings by pressing "Add Hardware" -> "Channel (spice)" and copy this XML code (Modifying XML should be allowed)
+    ```
+    <channel type="spicevmc">
+      <target type="virtio" name="com.redhat.spice.0"/>
+    </channel>
+    ```
+- Turn on QEMU Guest Agent, Spice VDAgent and VirtIO-FS services and set them in automatic mode in services.msc menu
+
+#### Guide to move Virtual machines to another Linux based OS.
+
+- **Copy `.qcow2` files from old machine** into `/var/lib/libvirt/images/`.
+- **Merge/flatten snapshots** into a single `.qcow2` file:
+   ```
+   sudo qemu-img convert -p -f qcow2 -O qcow2 "/var/lib/libvirt/images/<top-snapshot>.qcow2" /var/lib/libvirt/images/<VM_NAME>.qcow2
+   ```
+- **Copy NVRAM and `swtpm` state:**
+  - * Copy `<VM_NAME>_VARS.qcow2` into `/var/lib/libvirt/qemu/nvram/`
+  - * Copy `swtpm` UUID folder contents into `/var/lib/libvirt/swtpm/` (`sudo cp -a /old/var/lib/libvirt/swtpm/. /var/lib/libvirt/swtpm/`)
+
+- **Edit and define the domain XML:**
+  - * Copy `<VM_NAME>.xml` to `/tmp/<VM_NAME>.xml`.
+  - * Inside `<disk type='file' device='disk'>`, remove the `<backingStore>...</backingStore>` block and update `<source file='...'/>` to `/var/lib/libvirt/images/<VM_NAME>.qcow2`.
+  - * Define the VM (this automatically places the managed XML into `/etc/libvirt/qemu/`):
+    ```
+     sudo virsh define /tmp/<VM_NAME>.xml
+
+    ```
+- **Restore SELinux labels (Fedora):**
+    ```
+    sudo restorecon -Rv /var/lib/libvirt/
+ 
+    ```
+--------------------------------------------------------------------------
+## Custom bash Scripts
+#### Find all files in "/" directory except system ones
+```
+echo "alias findr='find / -path /proc -prune -o -path /sys -prune -o -path /dev -prune -o -path /run -prune -o -print 2>/dev/null | grep -Fvxf <(rpm -qal | awk \"NF\" | sort -u) | grep -i'" >> ~/.bashrc && source ~/.bashrc
+```
+--------------------------------------------------------------------------
+
+## Clean uninstalling packages
+#### 1st step: Uninstallation
+```
+sudo dnf autoremove "package"
+```
+#### 2nd step: Removing orphaned dependencies
+```
+sudo dnf autoremove
+```
+#### 3rd step: Removing residual files
+- Find the files with a name of the package that gets deleted:
+  - Scans "/" directory and shows all files
+    ```
+    sudo find / -iname "*package*" 2>/dev/null
+    ```
+  - Scans "/" directory and shows all files excluding system files (using custom bash script)
+    ```
+    findr "package"
+    ```
+- Delete the files that were found (exluding the ones that are not part of the targeted package)
+  ```
+  rm -rf /path
+  ```
