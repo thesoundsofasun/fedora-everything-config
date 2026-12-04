@@ -34,11 +34,11 @@ sudo systemctl enable sddm
 #### - Apply a custom theme to GRUB menu
 - Create a "themes" directory in /boot/grub2 directory
   ```
-  sudo mkdir -p /boot/grub2/themes/
+  sudo mkdir -p /boot/grub/themes/
   ```
 - [Download](https://github.com/thesoundsofasun/fedora-everything-config/tree/main/boot/grub2/themes/grub-theme) and copy a theme to /boot/grub2/themes
   ```
-  sudo cp -r grub-theme /boot/grub2/themes/
+  sudo cp -r grub-theme /boot/grub/themes/
   ```
 - Edit grub configuration file
   ```
@@ -47,17 +47,7 @@ sudo systemctl enable sddm
 - Copy and paste config from [grub](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/default/grub)
 - Rebuild the GRUB Configuration
   ```
-  sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-  ```
-#### - Disable core dumps (/var/lib/systemd/coredump/)
-- Create and edit coredump.conf file in /etc/systemd (activates after restart)
-  ```
-  sudo nano /etc/systemd/coredump.conf
-  ```
-- Copy and paste config from [coredump.conf](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/systemd/coredump.conf)
-- Restart to apply changes
-  ```
-  sudo systemctl daemon-reload
+  sudo update-grub
   ```
 #### - Limit journald disk usage to 250 mbs
 - Create and edit journald.conf file in /etc/systemd (activates after restart)
@@ -98,11 +88,11 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 #### - Manage Packages
 - Remove unused DNF dependencies
   ```
-  sudo dnf autoremove
+  sudo apt autoremove
   ```
 - Clean DNF cache
   ```
-  sudo dnf clean all
+  sudo apt clean
   ```
 - Remove unused Flatpak runtimes
   ```
@@ -120,13 +110,16 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 ## Compatibility
 #### - 🟩 AppImage support - "fuse" and "fuse-libs"
 ```
-sudo apt install fuse
+sudo apt install libfuse2t64
 ```
 #### - 🟩 HEIC/HEIF formats support
 ```
 sudo apt install libheif-plugins-all kimageformat-plugins
 ```
 #### - Multimedia formats support
+```
+sudo apt install ffmpeg libavcodec-extra libavformat-extra gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
+```
 --------------------------------------------------------------------------
 ## CLI Tools
 #### - 🟩 btop++ (System Resource Monitoring)
