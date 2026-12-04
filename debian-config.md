@@ -85,7 +85,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 #### - 🟩 Flatpak
 - Install Flatpak
   ```
-  sudo dnf install flatpak
+  sudo apt install flatpak
   ```
 - Enable Flathub Repository
   ```
@@ -120,17 +120,13 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 ## Compatibility
 #### - 🟩 AppImage support - "fuse" and "fuse-libs"
 ```
-sudo dnf install fuse fuse-libs
+sudo dnf install fuse
 ```
 #### - 🟩 HEIC/HEIF formats support
 ```
-sudo dnf install libheif-freeworld qt-heif-image-plugin
+sudo apt install libheif-plugins-all kimageformat-plugins
 ```
 #### - Multimedia formats support
-- Swap FFMPEG free with FFMPEG full (RPM)
-  ```
-  sudo dnf swap ffmpeg-free ffmpeg --allowerasing
-  ```
 --------------------------------------------------------------------------
 ## CLI Tools
 #### - 🟩 btop++ (System Resource Monitoring)
