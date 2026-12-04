@@ -155,20 +155,16 @@ sudo apt install genisoimage
   ```
 #### - 🟩 Pipewire Utilities (Pipewire Sample Rate and Buffer Size Manager) ([KDE UI Widget to manage it](https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6))
   ``` 
-  sudo apt install pipewire-utils
-  ```
-#### - 🟩 Tar (CLI Archive Manager)
-  ```
-  sudo apt install tar
+  sudo apt install pipewire-bin
   ```
 ## Graphics
 #### - 🟩 Blender (3D Redactor)
 ```
-sudo dnf install blender
+sudo apt install blender
 ```
 #### - 🟩 GIMP (Image Editor) (Will be replaced with Photocraft)
 ```
-sudo dnf install gimp
+sudo apt install gimp
 ```
  - Download [GIMP config](https://github.com/thesoundsofasun/gimp-config/tree/main/.config/GIMP/3.2) and drop it in ~/.config/GIMP/3.2
  - Download [org.gimp.GIMP.desktop](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/applications/org.gimp.GIMP.desktop) and drop it in ~/.local/share/applications directory and make it executable
@@ -177,29 +173,29 @@ sudo dnf install gimp
    ```
 #### - 🟩 G'MIC (GIMP Plugin and Standalone versions) (Image Filters) (Will be removed)
 ```
-sudo dnf install gmic-gimp
+sudo apt install gmic-gimp
 ```
 #### - 🟩 Inkscape (Vector Graphics) (Will be replaced with Vectorcraft)
 ```
-sudo dnf install inkscape
+sudo apt install inkscape
 ```
 ## Internet
 #### - 🟩 Firefox (Web Browser)
 ```
-sudo dnf install firefox-esr
+sudo apt install firefox-esr
 ```
 ## Multimedia
 #### - 🟩 Dragon Player (Video Player)
 ```
-sudo dnf install dragon
+sudo apt install dragonplayer
 ```
 #### - 🟩 Elisa (Music Player)
 ```
-sudo dnf install elisa
+sudo apt install elisa
 ```
 #### - 🟩 Gwenview (Image Viewer)
 ```
-sudo dnf install gwenview
+sudo apt install gwenview
 ```
 
 ## Music Production
@@ -274,7 +270,7 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
  - [INSTALL](https://vcvrack.com/Rack) VCV Rack 2 from the official web-site
  - Install Zenity package
    ```
-   sudo dnf install zenity
+   sudo apt install zenity
    ```
  - Extract "Rack2Free" folder from downloaded archive into ~/.opt
  - Download [rack-portable.sh](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.opt/Rack2Free/rack-portable.sh) and drop it in ~/.opt/Rack2Free directory and make it executable
@@ -290,21 +286,21 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
 #### - 🟩 OnlyOffice (Office Suite) (Will be replaced by Artcraft Office apps)
 - Add OnlyOffice repository
   ```
-  sudo dnf install https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
+  sudo apt install https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
   ```
 - Install OnlyOffice
   ```
-  sudo dnf install onlyoffice-desktopeditors -y
+  sudo apt install onlyoffice-desktopeditors -y
   ```
 ## Text Editors
 #### - 🟩 KWrite (GUI Text Editor)
 ```
-sudo dnf install kwrite
+sudo apt install kwrite
 ```
 ## Utilities
 #### - 🟩 Ark (Archive Manager)
 ```
-sudo dnf install ark
+sudo apt install ark
 ```
 #### - 🟦 Local Send (File Sharing) (Flatpak (Flathub))
 ```
