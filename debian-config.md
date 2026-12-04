@@ -141,7 +141,7 @@ sudo apt install fastfetch
   ```
   fastfetch --gen-config
   ```
-- Edit [Fastfetch config](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.config/fastfetch/config.jsong) 
+- Edit [Fastfetch config](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/debian-configs/fastfetch/config.jsonc) 
   ```
   nano ~/.config/fastfetch/config.jsonc
   ```
