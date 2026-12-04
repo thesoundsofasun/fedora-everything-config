@@ -120,7 +120,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 ## Compatibility
 #### - 🟩 AppImage support - "fuse" and "fuse-libs"
 ```
-sudo dnf install fuse
+sudo apt install fuse
 ```
 #### - 🟩 HEIC/HEIF formats support
 ```
