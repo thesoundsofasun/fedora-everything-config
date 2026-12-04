@@ -22,16 +22,14 @@ sudo apt install zram-tools
 
 #### - Install KDE Plasma packages:
 ```
-sudo dnf install plasma-desktop sddm sddm-theme-breeze kde-config-sddm dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk-style
+sudo apt install --no-install-recommends plasma-desktop kwin-x11 sddm sddm-theme-breeze kde-config-sddm dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk-style
 ```
-#### - Enable KDE Plasma:
+
+#### - Enable SDDM Login Manager:
 ```
-sudo systemctl set-default graphical.target
+sudo systemctl enable sddm
 ```
-#### - Enable Plasma Login Manager:
-```
-sudo systemctl enable plasmalogin
-```
+
 ## System configurations
 #### - Apply a custom theme to GRUB menu
 - Create a "themes" directory in /boot/grub2 directory
