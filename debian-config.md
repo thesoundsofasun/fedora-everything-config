@@ -2,12 +2,14 @@
 #### - Boot Loader (GRUB)
 #### - File System (ext4) - 1 GiB
 #### - Install `sudo` and add $USER to sudoers group:
+
 ```
 su -
 apt install sudo
 usermod -aG sudo $USER
 su - $USER
 ```
+
 install zram tools
 ```
 sudo apt install zram-tools
