@@ -69,25 +69,19 @@ sudo systemctl enable sddm
   ```
   sudo systemctl restart systemd-journald
   ```
-#### - Process Optimization
-- Disable kwallet background process by changing [kwallet configuration](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.config/kwalletrc)
-  ```
-  nano ~/.config/kwallet.rc
-  ```
-- Remove speech-dispatcher (Screen Reader)
-  ```
-  sudo dnf remove speech-dispatcher
-  ```
 --------------------------------------------------------------------------
 ## Package Managers
 | Color | Package Manager |
 | :--- | :--- |
-|🟩|DNF Packages|
+|🟩|APT Packages|
 |🟦|Flatpak Packages|
 |🟪|Standalone Binaries|
-#### - DNF
-- [Add RPM Fusion Repository (free and nonfree)](https://rpmfusion.org/Configuration)
-
+#### - APT
+- Configure `apt` to not install suggested and recommended packages
+```
+echo 'APT::Install-Recommends "false";
+APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
+```
 #### - 🟩 Flatpak
 - Install Flatpak
   ```
@@ -196,7 +190,7 @@ sudo dnf install inkscape
 ## Internet
 #### - 🟩 Firefox (Web Browser)
 ```
-sudo dnf install firefox
+sudo dnf install firefox-esr
 ```
 ## Multimedia
 #### - 🟩 Dragon Player (Video Player)
