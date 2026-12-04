@@ -320,30 +320,30 @@ flatpak install flathub org.localsend.localsend_app
 
 #### - 🟩 KeePassXC - (Password manager)
 ```
-sudo dnf install keepassxc
+sudo apt install keepassxc
 ```
 #### - 🟩 Konsole (Terminal Emulator)
 ```
-sudo dnf install konsole
+sudo apt install konsole
 ```
 #### - 🟩 qBittorrent (Torrent Downloader)
 ```
-sudo dnf install qbittorrent
+sudo apt install qbittorrent
 ```
 #### - 🟩 qpwgraph (Pipewire Graph Manager)
 ```
-sudo dnf install qpwgraph
+sudo apt install qpwgraph
 ```
 #### - 🟩 Spectacle - (Screenshot Application)
 ```
-sudo dnf install spectacle
+sudo apt install kde-spectacle
 ```
 ## Virtualization
 | Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Virtual Screen Viewer |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 virt-viewer |
 ```
-sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-client virt-manager virt-install virt-viewer
+sudo apt install qemu-kvm libvirt-daemon-kvm libvirt-client virt-manager virt-install virt-viewer
 ```
 - Start libvirt daemon (Virtualization Daemon)
   ```
