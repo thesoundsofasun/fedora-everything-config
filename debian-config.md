@@ -22,7 +22,7 @@ sudo apt install zram-tools
 
 #### - Install KDE Plasma packages:
 ```
-sudo apt install --no-install-recommends plasma-desktop kwin-x11 sddm sddm-theme-breeze kde-config-sddm dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk-style
+sudo apt install --no-install-recommends plasma-desktop kwin-x11 sddm sddm-theme-breeze kde-config-sddm dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk-style breeze-gtk-theme
 ```
 
 #### - Enable SDDM Login Manager:
