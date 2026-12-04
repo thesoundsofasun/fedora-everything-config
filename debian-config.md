@@ -131,11 +131,11 @@ sudo apt install libheif-plugins-all kimageformat-plugins
 ## CLI Tools
 #### - 🟩 btop++ (System Resource Monitoring)
 ```
-sudo dnf install btop
+sudo apt install btop
 ```
 #### - 🟩 Fastfetch (System Information)
 ```
-sudo dnf install fastfetch
+sudo apt install fastfetch
 ```
 - Generate Fastfetch config
   ```
@@ -147,7 +147,7 @@ sudo dnf install fastfetch
   ```
 #### - 🟩 Genisoimage (ISO Imaging Software)
 ```
-sudo dnf install genisoimage
+sudo apt install genisoimage
 ```
 - Usage:
   ```
@@ -155,11 +155,11 @@ sudo dnf install genisoimage
   ```
 #### - 🟩 Pipewire Utilities (Pipewire Sample Rate and Buffer Size Manager) ([KDE UI Widget to manage it](https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6))
   ``` 
-  sudo dnf install pipewire-utils
+  sudo apt install pipewire-utils
   ```
 #### - 🟩 Tar (CLI Archive Manager)
   ```
-  sudo dnf install tar
+  sudo apt install tar
   ```
 ## Graphics
 #### - 🟩 Blender (3D Redactor)
