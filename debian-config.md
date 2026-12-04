@@ -343,7 +343,7 @@ sudo apt install kde-spectacle
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 virt-viewer |
 ```
-sudo apt install qemu-kvm libvirt-daemon-kvm libvirt-client virt-manager virt-install virt-viewer
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst virt-viewer
 ```
 - Start libvirt daemon (Virtualization Daemon)
   ```
