@@ -108,9 +108,13 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
   ```
 --------------------------------------------------------------------------
 ## Compatibility
-#### - 🟩 AppImage support - "fuse" and "fuse-libs"
+#### - 🟩 AppImage support
 ```
 sudo apt install libfuse2t64
+```
+#### - 🟩 Audio server 
+```
+sudo apt install pipewire-audio
 ```
 #### - 🟩 HEIC/HEIF formats support
 ```
