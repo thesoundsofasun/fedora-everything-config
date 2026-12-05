@@ -320,7 +320,8 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
 #### - VST Plugin Portable Environment Setup
  - Create directories for vst plugins
    ```
-   mkdir -p ~/.vst/home/plugins/.vst3
+   mkdir -p ~/.vst/home/plugins/.vst3<img width="1371" height="1043" alt="image" src="https://github.com/user-attachments/assets/3b140ad4-1f07-4c23-a02c-7ab55cb3f2d8" />
+
    ```
 #### - Yabridge Portable Environment Setup (experimental)
 - Install wine packages
@@ -427,11 +428,11 @@ sudo apt install qpwgraph
 sudo apt install kde-spectacle
 ```
 ## Virtualization
-| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Spice Modules |
+| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Spice Modules | TPM Modules |
 | :--- | :--- | :--- | :--- | :--- | :--- | 
-| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 qemu-system-modules-spice |
+| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 qemu-system-modules-spice | 🟩 ovmf swtpm swtpm-tools |
 ```
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst qemu-system-modules-spice
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst qemu-system-modules-spice ovmf swtpm swtpm-tools
 ```
 - Start libvirt daemon (Virtualization Daemon)
   ```
