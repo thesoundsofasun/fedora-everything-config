@@ -437,6 +437,11 @@ sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-mana
   ```
   sudo systemctl enable --now libvirtd
   ```
+- Set NAT Network services to start
+  ```
+  sudo virsh net-start default
+  sudo virsh net-autostart default
+  ```
 - Add user to the security group
   ```
   sudo usermod -aG libvirt $USER
