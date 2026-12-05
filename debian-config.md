@@ -241,11 +241,15 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
    ```
  - Fix Preempt RT & Spectre/Meltdown Mitigations
    ```
-   sudo grubby --update-kernel=ALL --args="threadirqs preempt=full mitigations=off"
+   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT threadirqs preempt=full mitigations=off"' | sudo tee /etc/default/grub.d/99-performance.cfg && sudo update-grub
    ```
  - Fix Power Management (/dev/cpu_dma_latency)
    ```
    echo 'KERNEL=="cpu_dma_latency", MODE="0666"' | sudo tee /etc/udev/rules.d/99-cpu-dma-latency.rules
+   ```
+ - Set vm.swappiness to 10
+   ```
+   echo "vm.swappiness = 10" | sudo tee /etc/sysctl.d/99-swappiness.conf && sudo sysctl --system
    ```
  - Reboot to apply changes
  
