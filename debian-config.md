@@ -154,6 +154,10 @@ sudo apt install ffmpeg libavcodec-extra libavformat-extra gstreamer1.0-libav gs
 ```
 sudo apt install powerdevil power-profiles-daemon
 ```
+### -  🟩 Thumbnail display of multimedia (for Dolphin)
+```
+sudo apt install kio-extras kimageformat-plugins ffmpegthumbs kdegraphics-thumbnailers
+```
 --------------------------------------------------------------------------
 ## CLI Tools
 #### - 🟩 btop++ (System Resource Monitoring)
