@@ -427,11 +427,11 @@ sudo apt install qpwgraph
 sudo apt install kde-spectacle
 ```
 ## Virtualization
-| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool |
-| :--- | :--- | :--- | :--- | :--- | 
-| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install |
+| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Spice Modules |
+| :--- | :--- | :--- | :--- | :--- | :--- | 
+| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 qemu-system-modules-spice |
 ```
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst 
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst qemu-system-modules-spice
 ```
 - Start libvirt daemon (Virtualization Daemon)
   ```
