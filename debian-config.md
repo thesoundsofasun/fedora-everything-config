@@ -429,10 +429,10 @@ sudo apt install kde-spectacle
 ```
 ## Virtualization
 | Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Spice Modules | TPM Modules |
-| :--- | :--- | :--- | :--- | :--- | :--- | 
-| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 qemu-system-modules-spice | 🟩 ovmf swtpm swtpm-tools |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |  
+| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 qemu-system-modules-spice gir1.2-spiceclientgtk-3.0 | 🟩 ovmf swtpm swtpm-tools |
 ```
-sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst qemu-system-modules-spice ovmf swtpm swtpm-tools
+sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst qemu-system-modules-spice gir1.2-spiceclientgtk-3.0 ovmf swtpm swtpm-tools
 ```
 - Start libvirt daemon (Virtualization Daemon)
   ```
@@ -495,11 +495,6 @@ sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-mana
     ```
      sudo virsh define /tmp/<VM_NAME>.xml
 
-    ```
-- **Restore SELinux labels (Fedora):**
-    ```
-    sudo restorecon -Rv /var/lib/libvirt/
- 
     ```
 --------------------------------------------------------------------------
 ## Custom bash Scripts
