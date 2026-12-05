@@ -17,7 +17,7 @@ sudo apt install zram-tools
 --------------------------------------------------------------------------  
 ## Desktop Environment (KDE Plasma)
 | Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 🟩 Plasma Desktop | 🟩 SDDM | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
 
 #### - Install KDE Plasma packages:
