@@ -178,9 +178,37 @@ sudo apt install inkscape
 ```
 ## Internet
 #### - 🟩 Firefox (Web Browser)
-```
-sudo apt install firefox-esr
-```
+  - Create a directory to store APT repository keys if it doesn't exist:
+    ```
+    sudo install -d -m 0755 /etc/apt/keyrings 
+    ```
+  - Import the Mozilla APT repository signing key:
+    ```
+    wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc > /dev/null
+    ```
+  - Next, add the Mozilla APT repository to your sources.list:
+    ```
+    sudo tee -a /etc/apt/sources.list.d/mozilla.sources > /dev/null << EOF
+    Types: deb
+    URIs: https://packages.mozilla.org/apt
+    Suites: mozilla
+    Components: main
+    Signed-By: /etc/apt/keyrings/packages.mozilla.org.asc
+    EOF
+    ```
+  - Configure APT to prioritize packages from the Mozilla repository:
+    ```
+    sudo tee -a /etc/apt/preferences.d/mozilla > /dev/null << EOF
+    Package: *
+    Pin: origin packages.mozilla.org
+    Pin-Priority: 1000
+    EOF 
+    ```
+  - Update your package list, and install firefox (or one of firefox-esr, -beta, -nightly, -devedition):
+    ```
+    sudo apt-get update
+    sudo apt-get install firefox 
+    ```
 ## Multimedia
 #### - 🟩 Dragon Player (Video Player)
 ```
