@@ -116,10 +116,32 @@ sudo apt install libfuse2t64
 ```
 sudo apt install pipewire-audio
 ```
-#### - GPU Drivers 
-```
-sudo apt install mesa-vulkan-drivers libvulkan1
-```
+#### - GPU Drivers
+- Mesa Vulkan
+  ```
+  sudo apt install mesa-vulkan-drivers libvulkan1
+  ```
+- ROCM runtimes (for new versions of Blender)
+  ```
+  sudo apt update && sudo apt install -y wget gnupg
+  sudo mkdir --parents --mode=0755 /etc/apt/keyrings
+  wget -qO - https://repo.radeon.com/rocm/rocm.gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/rocm.gpg > /dev/null
+
+  sudo rm -f /etc/apt/sources.list.d/rocm.list.disabled
+  sudo tee /etc/apt/sources.list.d/rocm.list << EOF
+  deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/rocm/apt/7.2.4 noble main
+  EOF
+
+  sudo tee /etc/apt/preferences.d/rocm-pin-600 << EOF
+  Package: *
+  Pin: release o=repo.radeon.com
+  Pin-Priority: 600
+  EOF
+
+  sudo apt update
+  sudo apt install -y rocm-hip-runtime
+  ```
+  
 #### - 🟩 HEIC/HEIF formats support
 ```
 sudo apt install libheif-plugins-all kimageformat-plugins
@@ -164,9 +186,20 @@ sudo apt install genisoimage
   ```
 ## Graphics
 #### - 🟩 Blender (3D Redactor)
-```
-sudo apt install blender
-```
+ - [INSTALL](https://www.blender.org/download/) latest Blender release from the official web-site
+ - Extract `blender-x.x.x-linux-x64` folder from downloaded archive into `~/.opt`
+ - Create a symlink to `blender-laucher` in `~/local/bin` so bash recognizes `blender`
+   ```
+   ln -s /home/aehaze/.opt/blender-5.3.0-linux-x64/blender-launcher /home/aehaze/.local/bin/blender
+   ```
+ - Move a `blender.desktop` file from `~/.opt/blender-x.x.x-linux-x64` folder to `/home/aehaze/.local/share/applications/`
+   ```
+   mv ~/.opt/blender-x.x.x-linux-x64/blender.desktop /home/aehaze/.local/share/applications/
+   ```
+ - Add user to prioritize real time video rendering:
+   ```
+   sudo usermod -aG render,video $USER
+   ```
 #### - 🟩 GIMP (Image Editor) (Will be replaced with Photocraft)
 ```
 sudo apt install gimp
@@ -334,9 +367,9 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
   sudo apt install onlyoffice-desktopeditors -y
   ```
 ## Text Editors
-#### - 🟩 KWrite (GUI Text Editor)
+#### - 🟩 Kate (GUI Text Editor)
 ```
-sudo apt install kwrite
+sudo apt install kate
 ```
 ## Utilities
 #### - 🟩 Ark (Archive Manager)
