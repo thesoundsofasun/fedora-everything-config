@@ -17,7 +17,7 @@ sudo apt install zram-tools
 --------------------------------------------------------------------------  
 ## Desktop Environment (KDE Plasma)
 | Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 🟩 Plasma Desktop | 🟩 SDDM | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
 
 #### - Install KDE Plasma packages:
@@ -103,7 +103,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 - Clean DNF cache
   ```
   sudo apt clean
-  ```
+  ```sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst virt-viewer
 - Remove unused Flatpak runtimes
   ```
   flatpak uninstall --unused
@@ -428,7 +428,7 @@ sudo apt install kde-spectacle
 ```
 ## Virtualization
 | Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- | :--- | 
 | 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install |
 ```
 sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst 
