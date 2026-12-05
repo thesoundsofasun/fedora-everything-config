@@ -49,6 +49,16 @@ sudo systemctl enable sddm
   ```
   sudo update-grub
   ```
+#### - Apply a custom theme to SDDM
+- [Download](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/debian-configs/usr/share/sddm/themes/breeze-custom.tar.gz) tarball and extract its contents into `/usr/share/sddm/themes/`
+  ```
+  sudo tar -xaf /path/to/your-backup.tar.gz -C /usr/share/sddm/themes/
+  ```
+- To replace a wallpaper run
+  ```
+  sudo cp -r /path/to/wallpaper.jpg /usr/share/sddm/themes/breeze-custom/background.jpg
+  ```
+  
 #### - Limit journald disk usage to 250 mbs
 - Create and edit journald.conf file in /etc/systemd (activates after restart)
   ```
