@@ -124,7 +124,9 @@ sudo apt install libfuse2t64
 ```
 #### - 🟩 Audio server 
 ```
-sudo apt install pipewire-audio
+sudo apt install pipewire-audio pipewire-jack rtkit
+sudo cp /usr/share/doc/pipewire/examples/ld.so.conf.d/pipewire-jack-*.conf /etc/ld.so.conf.d/
+sudo ldconfig
 ```
 #### - GPU Drivers
 - Mesa Vulkan
