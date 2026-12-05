@@ -124,6 +124,10 @@ sudo apt install libheif-plugins-all kimageformat-plugins
 ```
 sudo apt install ffmpeg libavcodec-extra libavformat-extra gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
 ```
+#### - Power management (CPU Performance mode settings)
+```
+sudo apt install powerdevil power-profiles-daemon
+```
 --------------------------------------------------------------------------
 ## CLI Tools
 #### - 🟩 btop++ (System Resource Monitoring)
