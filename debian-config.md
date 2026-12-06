@@ -76,13 +76,13 @@ sudo systemctl enable sddm
 |🟩|APT Packages|
 |🟦|Flatpak Packages|
 |🟪|Standalone Binaries|
-#### - APT
+#### - 🟩 APT
 - Configure `apt` to not install suggested and recommended packages
 ```
 echo 'APT::Install-Recommends "false";
 APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 ```
-#### - 🟩 Flatpak
+#### - 🟦 Flatpak
 - Install Flatpak
   ```
   sudo apt install flatpak
