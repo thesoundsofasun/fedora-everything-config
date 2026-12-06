@@ -96,14 +96,14 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
   flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
   ```  
 #### - Manage Packages
-- Remove unused DNF dependencies
+- Remove unused APT dependencies
   ```
   sudo apt autoremove
   ```
-- Clean DNF cache
+- Clean APT cache
   ```
   sudo apt clean
-  ```sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-manager virtinst virt-viewer
+  ```
 - Remove unused Flatpak runtimes
   ```
   flatpak uninstall --unused
