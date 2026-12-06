@@ -116,6 +116,15 @@ sudo systemctl enable plasmalogin
   flatpak repair
   ```
 --------------------------------------------------------------------------
+## Firewall
+#### - 🟩 Firewalld (pre-installed) ([firewalld cheatsheet](https://linuxize.com/cheatsheet/firewalld/))
+- Open Firewall ports (Local Send) for 53317/tcp and 53317/udp
+  ```
+  sudo firewall-cmd --permanent --add-port=53317/udp
+  sudo firewall-cmd --permanent --add-port=53317/tcp
+  sudo firewall-cmd --reload
+  ```
+
 ## Compatibility
 #### - 🟩 AppImage support - "fuse" and "fuse-libs"
 ```
@@ -163,7 +172,7 @@ sudo dnf install genisoimage
 #### - 🟩 Tar (CLI Archive Manager)
   ```
   sudo dnf install tar
-  ```
+  ```  
 ## Graphics
 #### - 🟩 Blender (3D Redactor)
 ```
@@ -318,12 +327,6 @@ flatpak install flathub org.localsend.localsend_app
    ```
    chmod +x ~/.local/share/applications/org.localsend.localsend_app.desktop
    ```
-- Open Firewall ports for 53317/tcp and 53317/udp
-  ```
-  sudo firewall-cmd --permanent --add-port=53317/udp
-  sudo firewall-cmd --permanent --add-port=53317/tcp
-  sudo firewall-cmd --reload
-  ```
 
 #### - 🟩 KeePassXC - (Password manager)
 ```
