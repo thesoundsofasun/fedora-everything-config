@@ -117,6 +117,17 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
   flatpak repair
   ```
 --------------------------------------------------------------------------
+## Firewall
+#### - 🟩 Firewalld ([firewalld cheatsheet](https://linuxize.com/cheatsheet/firewalld/))
+```
+sudo apt install firewalld
+```
+- Open Firewall ports (Local Send) for 53317/tcp and 53317/udp
+  ```
+  sudo firewall-cmd --permanent --add-port=53317/udp
+  sudo firewall-cmd --permanent --add-port=53317/tcp
+  sudo firewall-cmd --reload
+  ```
 ## Compatibility
 #### - 🟩 AppImage support
 ```
