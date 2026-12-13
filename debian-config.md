@@ -139,7 +139,11 @@ sudo apt install pipewire-audio pipewire-jack rtkit
 sudo cp /usr/share/doc/pipewire/examples/ld.so.conf.d/pipewire-jack-*.conf /etc/ld.so.conf.d/
 sudo ldconfig
 ```
-#### - GPU Drivers
+#### - 🟩 GPU Drivers
+- Remove legacy XORG AMD Driver
+  ```
+  sudo apt remove xserver-xorg-video-amdgpu
+  ```
 - Mesa Vulkan
   ```
   sudo apt install mesa-vulkan-drivers libvulkan1
@@ -305,7 +309,7 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
    ```
  - Fix Preempt RT & Spectre/Meltdown Mitigations
    ```
-   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT threadirqs preempt=full mitigations=off"' | sudo tee /etc/default/grub.d/99-performance.cfg && sudo update-grub
+   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT preempt=full mitigations=off amdgpu.dcdebugmask=0x12"' | sudo tee /etc/default/grub.d/99-performance.cfg && sudo update-grub
    ```
  - Fix Power Management (/dev/cpu_dma_latency)
    ```
