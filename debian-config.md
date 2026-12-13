@@ -32,11 +32,11 @@ sudo systemctl enable sddm
 
 ## System configurations
 #### - Apply a custom theme to GRUB menu
-- Create a "themes" directory in /boot/grub2 directory
+- Create a "themes" directory in /boot/grub directory
   ```
   sudo mkdir -p /boot/grub/themes/
   ```
-- [Download](https://github.com/thesoundsofasun/fedora-everything-config/tree/main/boot/grub2/themes/grub-theme) and copy a theme to /boot/grub2/themes
+- [Download](https://github.com/thesoundsofasun/fedora-everything-config/tree/main/boot/grub2/themes/grub-theme) and copy a theme to /boot/grub/themes
   ```
   sudo cp -r grub-theme /boot/grub/themes/
   ```
