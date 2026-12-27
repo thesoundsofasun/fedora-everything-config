@@ -178,6 +178,10 @@ sudo dnf install genisoimage
 ```
 sudo dnf install blender
 ```
+ - Add user to prioritize real time video rendering:
+   ```
+   sudo usermod -aG render,video $USER
+   ```
 #### - 🟩 GIMP (Image Editor) (Will be replaced with Photocraft)
 ```
 sudo dnf install gimp
