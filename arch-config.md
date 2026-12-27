@@ -1,4 +1,4 @@
-# Debian Config
+# Arch Config
 #### - Boot Loader (GRUB)
 #### - File System (ext4) - 1 GiB
 #### - Install `sudo` and add $USER to sudoers group:
