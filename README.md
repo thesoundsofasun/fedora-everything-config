@@ -353,9 +353,9 @@ sudo dnf install qpwgraph
 sudo dnf install spectacle
 ```
 ## Virtualization
-| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Virtual Screen Viewer |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install | 🟩 virt-viewer |
+| Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool |
+| :--- | :--- | :--- | :--- | :--- |
+| 🟩 qemu-kvm | 🟩 libvirt-daemon-kvm | 🟩 libvirt-client | 🟩 virt-manager | 🟩 virt-install |
 ```
 sudo dnf install qemu-kvm libvirt-daemon-kvm libvirt-client virt-manager virt-install virt-viewer
 ```
