@@ -76,7 +76,11 @@
   umount -R /mnt
   reboot
   ```
-
+quicky checklist:
+Reload fonts
+```
+fc-cache -fv
+```
 --------------------------------------------------------------------------  
 ## Desktop Environment (KDE Plasma)
 | Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
@@ -160,11 +164,6 @@ sudo systemctl enable plasmalogin
 |🟦|Flatpak Packages|
 |🟪|Standalone Binaries|
 #### - 🟩 Pacman
-- Configure `pacman` to not install suggested and recommended packages
-```
-echo 'APT::Install-Recommends "false";
-APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
-```
 #### - 🟦 Flatpak
 - Install Flatpak
   ```
@@ -204,7 +203,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 #### - 🟩 Firewalld ([firewalld cheatsheet](https://linuxize.com/cheatsheet/firewalld/))
 - Install Firewalld
   ```
-  sudo pacman -S install firewalld
+  sudo pacman -S firewalld
   ```
 - Enable firewalld as systemd service
   ```
@@ -267,7 +266,7 @@ sudo pacman -S libheif kimageformats
 ```
 sudo pacman -S power-profiles-daemon
 ```
-### -  🟩 Thumbnail display of multimedia (for Dolphin)
+### -  🟩 Thumbnail display of multimedia (for Dolphin) (not needed)
 ```
 sudo pacman -S --asdeps ffmpegthumbs kdegraphics-thumbnailers
 ```
