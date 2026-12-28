@@ -224,12 +224,6 @@ sudo systemctl enable plasmalogin
 ```
 sudo pacman -S fuse2
 ```
-#### - 🟩 Audio server 
-```
-sudo pacman -S rtkit
-sudo cp /usr/share/doc/pipewire/examples/ld.so.conf.d/pipewire-jack-*.conf /etc/ld.so.conf.d/
-sudo ldconfig
-```
 #### - 🟩 GPU Drivers
 - Mesa Vulkan
   ```
