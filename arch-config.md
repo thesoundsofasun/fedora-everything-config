@@ -156,7 +156,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
   ```
   sudo pacman -S flatpak
   ```
-- Enable Flathub Repository
+- Enable Flathub Repository systemwide (optional)
   ```
   flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
   ```
@@ -426,7 +426,7 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
 ## Text Editors
 #### - 🟩 KWrite (GUI Text Editor)
 ```
-sudo pacman -S kwrite
+sudo pacman -S kate
 ```
 ## Utilities
 #### - 🟩 Ark (Archive Manager)
@@ -444,23 +444,23 @@ flatpak install flathub org.localsend.localsend_app
    ```
 #### - 🟩 KeePassXC - (Password manager)
 ```
-sudo apt install keepassxc
+sudo pacman -S keepassxc
 ```
 #### - 🟩 Konsole (Terminal Emulator)
 ```
-sudo apt install konsole
+sudo pacman -S konsole
 ```
 #### - 🟩 qBittorrent (Torrent Downloader)
 ```
-sudo apt install qbittorrent
+sudo pacman -S qbittorrent
 ```
 #### - 🟩 qpwgraph (Pipewire Graph Manager)
 ```
-sudo apt install qpwgraph
+sudo pacman -S qpwgraph
 ```
 #### - 🟩 Spectacle - (Screenshot Application)
 ```
-sudo apt install kde-spectacle
+sudo pacman -S kde-spectacle
 ```
 ## Virtualization
 | Hypervisor Core | Daemon Controller | CLI Client | Desktop GUI Manager | VM Provisioning Tool | Spice Modules | TPM Modules |
