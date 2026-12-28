@@ -76,7 +76,28 @@
   umount -R /mnt
   reboot
   ```
-#### - Configure ZRAM 
+
+--------------------------------------------------------------------------  
+## Desktop Environment (KDE Plasma)
+| Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 🟩 Plasma Desktop | 🟩 Plasma Login Manager | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
+
+#### - Install KDE Plasma packages:
+```
+sudo pacman -S plasma-desktop plasma-login-manager dolphin kio-admin kscreen plasma-nm plasma-pa kde-gtk-config breeze-gtk
+```
+#### - Enable KDE Plasma:
+```
+sudo systemctl set-default graphical.target
+```
+#### - Enable Plasma Login Manager:
+```
+sudo systemctl enable plasmalogin
+```
+
+## System configurations
+#### - Enable ZRAM 
 - Install zram generator
   ```
   sudo pacman -S zram-generator
@@ -89,26 +110,6 @@
   [zram0]
   zram-size = min(ram, 8192)
   ```
---------------------------------------------------------------------------  
-## Desktop Environment (KDE Plasma)
-| Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 🟩 Plasma Desktop | 🟩 Plasma Login Manager | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
-
-#### - Install KDE Plasma packages:
-```
-sudo pacman -S plasma-desktop plasma-login-manager dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk breeze-gtk
-```
-#### - Enable KDE Plasma:
-```
-sudo systemctl set-default graphical.target
-```
-#### - Enable Plasma Login Manager:
-```
-sudo systemctl enable plasmalogin
-```
-
-## System configurations
 #### - Apply a custom theme to GRUB menu:
 - Create a "themes" directory in /boot/grub directory
   ```
@@ -127,7 +128,20 @@ sudo systemctl enable plasmalogin
   ```
   sudo update-grub
   ```
-
+#### - Disable core dumps (/var/lib/systemd/coredump/)
+- Create a config folder for coredumps
+  ```
+  sudo mkdir -p /etc/systemd/coredump.conf.d
+  ```
+- Create and edit coredump.confd file in /etc/systemd (activates after restart)
+  ```
+  sudo nano /etc/systemd/coredump.conf.d/custom.conf  
+  ```
+- Copy and paste config from [coredump.conf](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/systemd/coredump.conf)
+- Restart to apply changes
+  ```
+  sudo systemctl daemon-reload
+  ```
 #### - Limit journald disk usage to 250 mbs
 - Create and edit journald.conf file in /etc/systemd (activates after restart)
   ```
