@@ -160,13 +160,20 @@ sudo systemctl enable plasmalogin
   ```
   sudo systemctl restart systemd-journald
   ```
-#### - Manage bash PATHs
-- Add /home/aehaze/.local/bin/ to PATH
-  ```
-  mkdir -p ~/.local/bin
-  export PATH="$HOME/.local/bin:$PATH"
-  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-  ```
+#### - Manage PATHs
+- bashrc:
+  - Add /home/aehaze/.local/bin/ to PATH
+    ```
+    mkdir -p ~/.local/bin
+    export PATH="$HOME/.local/bin:$PATH"
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+    ```
+- Desktop environment:
+  - Add 
+    ```
+    mkdir -p ~/.config/environment.d 
+    echo 'PATH=$HOME/.local/bin:$PATH' > ~/.config/environment.d/envvars.conf
+    ```
 --------------------------------------------------------------------------
 ## Package Managers
 | Color | Package Manager |
