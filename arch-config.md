@@ -5,7 +5,7 @@
   ```
   lsblk
   ```
-- Partition a disk into 1GB for `/boot/efi` (EFI System) and leave the rest of the storage to `/ ` (Linux filesystem) using cfdisk (Select GPT first)
+- Partition a disk into 1GB for `/boot/efi` (EFI System) and leave the rest of the storage to `/` (Linux filesystem) using cfdisk (Select GPT first)
   ```
   cfdisk /dev/(disk)
   ```
@@ -28,17 +28,54 @@
   ```
   genfstab -U /mnt >> /mnt/etc/fstab
   ```
-
-#### - Boot Loader (GRUB)
-#### - File System (ext4) - 1 GiB
-#### - Install `sudo` and add $USER to sudoers group:
-
-```
-su -
-apt install sudo
-usermod -aG sudo $USER
-su - $USER
-```
+#### - System configuration
+- Switch to newly created system using `chroot`
+  ```
+  arch-chroot /mnt
+  ```
+- Sync clock
+  ```
+  ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+  hwclock --systohc
+  ```
+- Set a hostname
+  ```
+  echo "arch" > /etc/hostname
+  ```
+- Set root password and create user
+  - Root password
+    ```
+    passwd
+    ```
+  - Create a user and it to the wheel
+    ```
+    useradd -m -G wheel aehaze
+    passwd aehaze
+    ```
+  - Enable `sudo` for the `wheel` group (remove `#` from the start of `# %wheel ALL=(ALL:ALL) ALL`)
+    ```
+    EDITOR=nano visudo
+    ```
+  - Enable network on boot
+    ```
+    systemctl enable NetworkManager
+    ```
+#### - Install and configure GRUB
+- Setup a GRUB
+  ```
+  grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=GRUB
+  ```
+- Generate GRUB config
+  ```
+  grub-mkconfig -o /boot/grub/grub.cfg
+  ```
+#### - Finish
+- exit chroot unmount and reboot
+  ```
+  exit
+  umount -R /mnt
+  reboot
+  ```
 
 install zram tools
 ```
