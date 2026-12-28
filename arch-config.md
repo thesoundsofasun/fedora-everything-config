@@ -370,41 +370,11 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
 #### - VST Plugin Portable Environment Setup
  - Create directories for vst plugins
    ```
-   mkdir -p ~/.vst/home/plugins/.vst3<img width="1371" height="1043" alt="image" src="https://github.com/user-attachments/assets/3b140ad4-1f07-4c23-a02c-7ab55cb3f2d8" />
+   mkdir -p ~/.vst/home/plugins/.vst3
 
    ```
 #### - Yabridge Portable Environment Setup (experimental)
-- Install wine packages
-  ```
-  sudo dnf install wine wine-mono winetricks
-  ```
-- [Download yabridge](https://github.com/robbert-vdh/yabridge/releases/tag/5.1.1) extract archive into ~/.vst/home/plugins/.local/share and make "yabridgectl" executable
-  ```
-  chmod +x ~/.vst/home/plugins/.local/share/yabridge/yabridgectl
-  ```
-- [Download vst-shell](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/bin/vst-shell) drop it in ~/.local/bin, add it to the PATH and make it executable
-  ```
-  mkdir -p ~/.local/bin
-  export PATH="$HOME/.local/bin:$PATH"
-  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-  chmod +x ~/.local/bin/vst-shell
-  ```
-- Run wine with vst-shell.sh to install a plugins
-  ```
-  vst-shell wine ~/Downloads/installer.exe
-  ```
-- Add VST3 folder path to yabridge
-  ```
-  vst-shell yabridgectl add "$HOME/.vst/home/plugins/.wine/drive_c/Program Files/Common Files/VST3"
-  ```
-- Run yabridgectl with vst-shell.sh to sync plugins with the host
-  ```
-  vst-shell yabridgectl sync
-  ```
-- Run winecfg with vst-shell.sh and set Graphics to "Emulate a virtual desktop" with desktop size "1900x1060"
-  ```
-  vst-shell winecfg
-  ```
+
  #### - 🟪 VCV Rack (Virtual Modular Synthesizer)
  - [INSTALL](https://vcvrack.com/Rack) VCV Rack 2 from the official web-site
  - Install Zenity package
