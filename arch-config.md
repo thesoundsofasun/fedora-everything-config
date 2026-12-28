@@ -283,6 +283,15 @@ sudo pacman -S cdrtools
   ```
   genisoimage -o output_image.iso /path/to/directory
   ```
+#### NTFS Progs (fixes ntfs errors)
+- Install ntfsprogs:
+  ```
+  sudo pacman -S ntfs progs
+  ```
+- Usage:  
+  ```
+  sudo ntfsfix -d /dev/disk
+  ```
 #### - 🟩 Pipewire Utilities (Pipewire Sample Rate and Buffer Size Manager) ([KDE UI Widget to manage it](https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6))
 
 ## Graphics
