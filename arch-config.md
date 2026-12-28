@@ -289,6 +289,7 @@ sudo pacman -S cdrtools
   ```
   sudo ntfsfix -d /dev/disk
   ```
+#### - 🟪 [Topgrade](https://github.com/topgrade-rs/topgrade/releases) (Update manager)
 #### - 🟩 Pipewire Utilities (Pipewire Sample Rate and Buffer Size Manager) ([KDE UI Widget to manage it](https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6))
 
 ## Graphics
@@ -409,6 +410,10 @@ sudo pacman -S kate
 #### - 🟩 Ark (Archive Manager)
 ```
 sudo pacman -S ark
+```
+#### - 🟩 FSearch
+```
+sudo pacman -S fsearch
 ```
 #### - 🟦 Local Send (File Sharing) (Flatpak (Flathub))
 ```
