@@ -81,7 +81,7 @@
   ```
   sudo pacman -S zram-generator
   ```
-- Create zram config with nano and paste this text (applied on reboot)
+- Create zram config with nano and insert the text (applied on reboot)
   ```
   sudo nano /etc/systemd/zram-generator.conf
   ```
