@@ -9,7 +9,7 @@
   ```
   cfdisk /dev/(disk)
   ```
-- Format created partitions into FAT32 for EFI and ext4 for the rest file system
+- Format created partitions into `FAT32` for EFI and `ext4` for the rest file system
   ```
   mkfs.fat -F 32 /dev/disk1
   mkfs.ext4 /dev/disk2
@@ -18,6 +18,15 @@
   ```
   mount /dev/disk2 /mnt
   mount --mkdir /dev/disk1 /mnt/boot
+  ```
+#### - Install base system
+- Install core packages into `/mnt`
+  ```
+  pacstrap -K /mnt base linux linux-firmware intel-ucode networkmanager grub efibootmgr sudo nano
+  ```
+- Generate `fstab` to instruct Linux where to boot
+  ```
+  genfstab -U /mnt >> /mnt/etc/fstab
   ```
 
 #### - Boot Loader (GRUB)
