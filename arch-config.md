@@ -1,4 +1,25 @@
 # Arch Config
+## Manual installation steps
+#### - Disk partitioning, formatting and mounting:
+- Check targeted drive name:
+  ```
+  lsblk
+  ```
+- Partition a disk into 1GB for `/boot/efi` (EFI System) and leave the rest of the storage to `/ ` (Linux filesystem) using cfdisk (Select GPT first)
+  ```
+  cfdisk /dev/(disk)
+  ```
+- Format created partitions into FAT32 for EFI and ext4 for the rest file system
+  ```
+  mkfs.fat -F 32 /dev/disk1
+  mkfs.ext4 /dev/disk2
+  ```
+- Mount filesystems (the root partition first then EFI)
+  ```
+  mount /dev/disk2 /mnt
+  mount --mkdir /dev/disk1 /mnt/boot
+  ```
+
 #### - Boot Loader (GRUB)
 #### - File System (ext4) - 1 GiB
 #### - Install `sudo` and add $USER to sudoers group:
@@ -31,7 +52,7 @@ sudo systemctl enable sddm
 ```
 
 ## System configurations
-#### - Apply a custom theme to GRUB menu
+#### - Apply a custom theme to GRUB menu:
 - Create a "themes" directory in /boot/grub directory
   ```
   sudo mkdir -p /boot/grub/themes/
