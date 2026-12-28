@@ -76,25 +76,36 @@
   umount -R /mnt
   reboot
   ```
-
-install zram tools
-```
-sudo apt install zram-tools
-```
+#### - Configure ZRAM 
+- Install zram generator
+  ```
+  sudo pacman -S zram-generator
+  ```
+- Create zram config with nano and paste this text (applied on reboot)
+  ```
+  sudo nano /etc/systemd/zram-generator.conf
+  ```
+  ```
+  [zram0]
+  zram-size = min(ram, 8192)
+  ```
 --------------------------------------------------------------------------  
 ## Desktop Environment (KDE Plasma)
 | Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 🟩 Plasma Desktop | 🟩 SDDM | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
+| 🟩 Plasma Desktop | 🟩 Plasma Login Manager | 🟩 Dolphin | 🟩 Kio Admin | 🟩 KScreen | 🟩 PlasmaNM | 🟩 PlasmaPA | 🟩 KDE GTK Config |
 
 #### - Install KDE Plasma packages:
 ```
-sudo apt install --no-install-recommends plasma-desktop kwin-x11 sddm sddm-theme-breeze kde-config-sddm dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk-style breeze-gtk-theme
+sudo pacman -S plasma-desktop plasma-login-manager dolphin kio-admin kscreen plasma-nm plasma-pa kde-config-gtk breeze-gtk
 ```
-
-#### - Enable SDDM Login Manager:
+#### - Enable KDE Plasma:
 ```
-sudo systemctl enable sddm
+sudo systemctl set-default graphical.target
+```
+#### - Enable Plasma Login Manager:
+```
+sudo systemctl enable plasmalogin
 ```
 
 ## System configurations
@@ -116,16 +127,7 @@ sudo systemctl enable sddm
   ```
   sudo update-grub
   ```
-#### - Apply a custom theme to SDDM
-- [Download](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/debian-configs/usr/share/sddm/themes/breeze-custom.tar.gz) tarball and extract its contents into `/usr/share/sddm/themes/`
-  ```
-  sudo tar -xaf /path/to/your-backup.tar.gz -C /usr/share/sddm/themes/
-  ```
-- To replace a wallpaper run
-  ```
-  sudo cp -r /path/to/wallpaper.jpg /usr/share/sddm/themes/breeze-custom/background.jpg
-  ```
-  
+
 #### - Limit journald disk usage to 250 mbs
 - Create and edit journald.conf file in /etc/systemd (activates after restart)
   ```
