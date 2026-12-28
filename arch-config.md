@@ -142,11 +142,11 @@ sudo systemctl enable plasmalogin
 ## Package Managers
 | Color | Package Manager |
 | :--- | :--- |
-|🟩|APT Packages|
+|🟩|PACMAN Packages|
 |🟦|Flatpak Packages|
 |🟪|Standalone Binaries|
-#### - 🟩 APT
-- Configure `apt` to not install suggested and recommended packages
+#### - 🟩 PACMAN
+- Configure `pacman` to not install suggested and recommended packages
 ```
 echo 'APT::Install-Recommends "false";
 APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
@@ -154,7 +154,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 #### - 🟦 Flatpak
 - Install Flatpak
   ```
-  sudo apt install flatpak
+  sudo pacman -S flatpak
   ```
 - Enable Flathub Repository
   ```
@@ -189,7 +189,7 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 ## Firewall
 #### - 🟩 Firewalld ([firewalld cheatsheet](https://linuxize.com/cheatsheet/firewalld/))
 ```
-sudo apt install firewalld
+sudo pacman -S install firewalld
 ```
 - Open Firewall ports (Local Send) for 53317/tcp and 53317/udp
   ```
@@ -200,7 +200,7 @@ sudo apt install firewalld
 ## Compatibility
 #### - 🟩 AppImage support
 ```
-sudo apt install libfuse2t64
+sudo pacman -S fuse2
 ```
 #### - 🟩 Audio server 
 ```
