@@ -231,33 +231,13 @@ sudo cp /usr/share/doc/pipewire/examples/ld.so.conf.d/pipewire-jack-*.conf /etc/
 sudo ldconfig
 ```
 #### - 🟩 GPU Drivers
-- Remove legacy XORG AMD Driver
-  ```
-  sudo apt remove xserver-xorg-video-amdgpu
-  ```
 - Mesa Vulkan
   ```
-  sudo apt install mesa-vulkan-drivers libvulkan1
+  sudo pacman -S mesa vulkan-radeon
   ```
-- ROCM runtimes (for new versions of Blender)
+- HIP runtimes (for new versions of Blender)
   ```
-  sudo apt update && sudo apt install -y wget gnupg
-  sudo mkdir --parents --mode=0755 /etc/apt/keyrings
-  wget -qO - https://repo.radeon.com/rocm/rocm.gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/rocm.gpg > /dev/null
-
-  sudo rm -f /etc/apt/sources.list.d/rocm.list.disabled
-  sudo tee /etc/apt/sources.list.d/rocm.list << EOF
-  deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/rocm/apt/7.2.4 noble main
-  EOF
-
-  sudo tee /etc/apt/preferences.d/rocm-pin-600 << EOF
-  Package: *
-  Pin: release o=repo.radeon.com
-  Pin-Priority: 600
-  EOF
-
-  sudo apt update
-  sudo apt install -y rocm-hip-runtime
+  sudo pacman -S --asdeps hip-runtime-amd
   ```
   
 #### - 🟩 HEIC/HEIF formats support
