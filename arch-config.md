@@ -142,10 +142,10 @@ sudo systemctl enable plasmalogin
 ## Package Managers
 | Color | Package Manager |
 | :--- | :--- |
-|🟩|PACMAN Packages|
+|🟩|Pacman Packages|
 |🟦|Flatpak Packages|
 |🟪|Standalone Binaries|
-#### - 🟩 PACMAN
+#### - 🟩 Pacman
 - Configure `pacman` to not install suggested and recommended packages
 ```
 echo 'APT::Install-Recommends "false";
@@ -164,8 +164,8 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
   ```
   flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
   ```  
-#### - Manage Packages
-- Remove unused APT dependencies
+#### - Manage Packages (change later)
+- Remove unused Pacman dependencies
   ```
   sudo apt autoremove
   ```
@@ -188,9 +188,14 @@ APT::Install-Suggests "false";' | sudo tee /etc/apt/apt.conf.d/99norecommends
 --------------------------------------------------------------------------
 ## Firewall
 #### - 🟩 Firewalld ([firewalld cheatsheet](https://linuxize.com/cheatsheet/firewalld/))
-```
-sudo pacman -S install firewalld
-```
+- Install Firewalld
+  ```
+  sudo pacman -S install firewalld
+  ```
+- Enable firewalld as systemd service
+  ```
+  sudo systemctl enable --now firewalld
+  ```
 - Open Firewall ports (Local Send) for 53317/tcp and 53317/udp
   ```
   sudo firewall-cmd --permanent --add-port=53317/udp
@@ -204,7 +209,7 @@ sudo pacman -S fuse2
 ```
 #### - 🟩 Audio server 
 ```
-sudo apt install pipewire-audio pipewire-jack rtkit
+sudo pacman -S rtkit
 sudo cp /usr/share/doc/pipewire/examples/ld.so.conf.d/pipewire-jack-*.conf /etc/ld.so.conf.d/
 sudo ldconfig
 ```
@@ -240,29 +245,27 @@ sudo ldconfig
   
 #### - 🟩 HEIC/HEIF formats support
 ```
-sudo apt install libheif-plugins-all kimageformat-plugins
+sudo pacman -S libheif kimageformats
 ```
 #### - 🟩 Multimedia formats support
-```
-sudo apt install ffmpeg libavcodec-extra libavformat-extra gstreamer1.0-libav gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly
-```
+
 #### - 🟩 Power management (CPU Performance mode settings)
 ```
-sudo apt install powerdevil power-profiles-daemon
+sudo pacman -S power-profiles-daemon
 ```
 ### -  🟩 Thumbnail display of multimedia (for Dolphin)
 ```
-sudo apt install kio-extras kimageformat-plugins ffmpegthumbs kdegraphics-thumbnailers
+sudo pacman -S --asdeps ffmpegthumbs kdegraphics-thumbnailers
 ```
 --------------------------------------------------------------------------
 ## CLI Tools
 #### - 🟩 btop++ (System Resource Monitoring)
 ```
-sudo apt install btop
+sudo pacman -S btop
 ```
 #### - 🟩 Fastfetch (System Information)
 ```
-sudo apt install fastfetch
+sudo pacman -S fastfetch
 ```
 - Generate Fastfetch config
   ```
@@ -274,16 +277,14 @@ sudo apt install fastfetch
   ```
 #### - 🟩 Genisoimage (ISO Imaging Software)
 ```
-sudo apt install genisoimage
+sudo pacman -S cdrtools
 ```
 - Usage:
   ```
   genisoimage -o output_image.iso /path/to/directory
   ```
 #### - 🟩 Pipewire Utilities (Pipewire Sample Rate and Buffer Size Manager) ([KDE UI Widget to manage it](https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6))
-  ``` 
-  sudo apt install pipewire-bin
-  ```
+
 ## Graphics
 #### - 🟩 Blender (3D Redactor)
  - [INSTALL](https://www.blender.org/download/) latest Blender release from the official web-site
