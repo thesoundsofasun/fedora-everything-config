@@ -161,18 +161,10 @@ sudo systemctl enable plasmalogin
   sudo systemctl restart systemd-journald
   ```
 #### - Manage PATHs
-- bashrc:
-  - Add /home/aehaze/.local/bin/ to PATH
+- Add /home/aehaze/.local/bin/ to systemwide PATHs (terminals + desktop/GUI apps):
     ```
     mkdir -p ~/.local/bin
-    export PATH="$HOME/.local/bin:$PATH"
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-    ```
-- Desktop environment:
-  - Add 
-    ```
-    mkdir -p ~/.config/environment.d 
-    echo 'PATH=$HOME/.local/bin:$PATH' > ~/.config/environment.d/envvars.conf
+    echo 'PATH OVERRIDE=@{HOME}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin' | sudo tee -a /etc/security/pam_env.conf
     ```
 --------------------------------------------------------------------------
 ## Package Managers
