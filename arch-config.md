@@ -81,6 +81,10 @@ Reload fonts
 ```
 fc-cache -fv
 ```
+Restart plasma-shell
+```
+plasmashell --replace &
+```
 --------------------------------------------------------------------------  
 ## Desktop Environment (KDE Plasma)
 | Desktop | Login Manager | File Explorer | Admin Rights | Screen Manager | Network Manager | Audio Manager for Pipewire | GTK Application Style |
