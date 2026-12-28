@@ -342,20 +342,21 @@ sudo pacman -S gwenview
 Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** terminal script to check kernel configurations
  - Fix Group Limits & RT Priorities:
    ```
-   sudo usermod -a -G audio $USER
-   printf '@audio - rtprio 95\n@audio - memlock unlimited\n' | sudo tee /etc/security/limits.d/99-audio.conf
+   sudo pacman -S realtime-privileges
+   sudo usermod -aG realtime "$USER"
+   sudo mkdir -p /etc/systemd/system/user@.service.d
+   printf '[Service]\nLimitRTPRIO=98\nLimitMEMLOCK=infinity\n' | sudo tee /etc/systemd/system/user@.service.d/99-realtime.conf
    ```
  - Fix Preempt RT & Spectre/Meltdown Mitigations
    ```
-   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT preempt=full mitigations=off amdgpu.dcdebugmask=0x12"' | sudo tee /etc/default/grub.d/99-performance.cfg && sudo update-grub
+   sudo mkdir -p /etc/default/grub.d
+   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT preempt=full mitigations=off threadirqs"' | sudo tee /etc/default/grub.d/99-audio.cfg
+   sudo grub-mkconfig -o /boot/grub/grub.cfg
    ```
- - Fix Power Management (/dev/cpu_dma_latency)
+- Set vm.swappiness to 10
    ```
-   echo 'KERNEL=="cpu_dma_latency", MODE="0666"' | sudo tee /etc/udev/rules.d/99-cpu-dma-latency.rules
-   ```
- - Set vm.swappiness to 10
-   ```
-   echo "vm.swappiness = 10" | sudo tee /etc/sysctl.d/99-swappiness.conf && sudo sysctl --system
+   echo "vm.swappiness = 10" | sudo tee /etc/sysctl.d/99-swappiness.conf
+   sudo sysctl --system
    ```
  - Reboot to apply changes
  
