@@ -287,15 +287,9 @@ sudo pacman -S cdrtools
 
 ## Graphics
 #### - 🟩 Blender (3D Redactor)
- - [INSTALL](https://www.blender.org/download/) latest Blender release from the official web-site
- - Extract `blender-x.x.x-linux-x64` folder from downloaded archive into `~/.opt`
- - Create a symlink to `blender-laucher` in `~/local/bin` so bash recognizes `blender`
+ - Install Blender
    ```
-   ln -s /home/aehaze/.opt/blender-5.3.0-linux-x64/blender-launcher /home/aehaze/.local/bin/blender
-   ```
- - Move a `blender.desktop` file from `~/.opt/blender-x.x.x-linux-x64` folder to `/home/aehaze/.local/share/applications/`
-   ```
-   mv ~/.opt/blender-x.x.x-linux-x64/blender.desktop /home/aehaze/.local/share/applications/
+   sudo pacman -S blender
    ```
  - Add user to prioritize real time video rendering:
    ```
@@ -303,7 +297,7 @@ sudo pacman -S cdrtools
    ```
 #### - 🟩 GIMP (Image Editor) (Will be replaced with Photocraft)
 ```
-sudo apt install gimp
+sudo pacman -S install gimp
 ```
  - Download [GIMP config](https://github.com/thesoundsofasun/gimp-config/tree/main/.config/GIMP/3.2) and drop it in ~/.config/GIMP/3.2
  - Download [org.gimp.GIMP.desktop](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.local/share/applications/org.gimp.GIMP.desktop) and drop it in ~/.local/share/applications directory and make it executable
@@ -312,61 +306,29 @@ sudo apt install gimp
    ```
 #### - 🟩 G'MIC (GIMP Plugin and Standalone versions) (Image Filters) (Will be removed)
 ```
-sudo apt install gmic-gimp
+sudo pacman -S gimp-plugin-gmic
 ```
 #### - 🟩 Inkscape (Vector Graphics) (Will be replaced with Vectorcraft)
 ```
-sudo apt install inkscape
+sudo pacman -S inkscape
 ```
 ## Internet
 #### - 🟩 Firefox (Web Browser)
-  - Install core fonts
-    ```
-    sudo apt install fonts-noto-core fonts-liberation2
-    ```
-  - Create a directory to store APT repository keys if it doesn't exist:
-    ```
-    sudo install -d -m 0755 /etc/apt/keyrings 
-    ```
-  - Import the Mozilla APT repository signing key:
-    ```
-    wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc > /dev/null
-    ```
-  - Next, add the Mozilla APT repository to your sources.list:
-    ```
-    sudo tee -a /etc/apt/sources.list.d/mozilla.sources > /dev/null << EOF
-    Types: deb
-    URIs: https://packages.mozilla.org/apt
-    Suites: mozilla
-    Components: main
-    Signed-By: /etc/apt/keyrings/packages.mozilla.org.asc
-    EOF
-    ```
-  - Configure APT to prioritize packages from the Mozilla repository:
-    ```
-    sudo tee -a /etc/apt/preferences.d/mozilla > /dev/null << EOF
-    Package: *
-    Pin: origin packages.mozilla.org
-    Pin-Priority: 1000
-    EOF 
-    ```
-  - Update your package list, and install firefox (or one of firefox-esr, -beta, -nightly, -devedition):
-    ```
-    sudo apt-get update
-    sudo apt-get install firefox 
-    ```
+```
+sudo pacman -S firefox
+```
 ## Multimedia
 #### - 🟩 Dragon Player (Video Player)
 ```
-sudo apt install dragonplayer
+sudo pacman -S dragon
 ```
 #### - 🟩 Elisa (Music Player)
 ```
-sudo apt install elisa
+sudo pacman -S elisa
 ```
 #### - 🟩 Gwenview (Image Viewer)
 ```
-sudo apt install gwenview
+sudo pacman -S gwenview
 ```
 
 ## Music Production
@@ -446,7 +408,7 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
  - [INSTALL](https://vcvrack.com/Rack) VCV Rack 2 from the official web-site
  - Install Zenity package
    ```
-   sudo apt install zenity
+   sudo pacman -S zenity
    ```
  - Extract "Rack2Free" folder from downloaded archive into ~/.opt
  - Download [rack-portable.sh](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/~/.opt/Rack2Free/rack-portable.sh) and drop it in ~/.opt/Rack2Free directory and make it executable
@@ -460,23 +422,16 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
    ```
 ## Office
 #### - 🟩 OnlyOffice (Office Suite) (Will be replaced by Artcraft Office apps)
-- Add OnlyOffice repository
-  ```
-  sudo apt install https://download.onlyoffice.com/repo/centos/main/noarch/onlyoffice-repo.noarch.rpm
-  ```
-- Install OnlyOffice
-  ```
-  sudo apt install onlyoffice-desktopeditors -y
-  ```
+
 ## Text Editors
-#### - 🟩 Kate (GUI Text Editor)
+#### - 🟩 KWrite (GUI Text Editor)
 ```
-sudo apt install kate
+sudo pacman -S kwrite
 ```
 ## Utilities
 #### - 🟩 Ark (Archive Manager)
 ```
-sudo apt install ark
+sudo pacman -S ark
 ```
 #### - 🟦 Local Send (File Sharing) (Flatpak (Flathub))
 ```
@@ -487,13 +442,6 @@ flatpak install flathub org.localsend.localsend_app
    ```
    chmod +x ~/.local/share/applications/org.localsend.localsend_app.desktop
    ```
-- Open Firewall ports for 53317/tcp and 53317/udp
-  ```
-  sudo firewall-cmd --permanent --add-port=53317/udp
-  sudo firewall-cmd --permanent --add-port=53317/tcp
-  sudo firewall-cmd --reload
-  ```
-
 #### - 🟩 KeePassXC - (Password manager)
 ```
 sudo apt install keepassxc
@@ -584,33 +532,3 @@ sudo apt install qemu-system-x86 libvirt-daemon-system libvirt-clients virt-mana
 
     ```
 --------------------------------------------------------------------------
-## Custom bash Scripts
-#### Find all files in "/" directory except system ones
-```
-echo "alias findr='find / -path /proc -prune -o -path /sys -prune -o -path /dev -prune -o -path /run -prune -o -print 2>/dev/null | grep -Fvxf <(rpm -qal | awk \"NF\" | sort -u) | grep -i'" >> ~/.bashrc && source ~/.bashrc
-```
---------------------------------------------------------------------------
-
-## Clean uninstalling packages
-#### 1st step: Uninstallation
-```
-sudo dnf autoremove "package"
-```
-#### 2nd step: Removing orphaned dependencies
-```
-sudo dnf autoremove
-```
-#### 3rd step: Removing residual files
-- Find the files with a name of the package that gets deleted:
-  - Scans "/" directory and shows all files
-    ```
-    sudo find / -iname "*package*" 2>/dev/null
-    ```
-  - Scans "/" directory and shows all files excluding system files (using custom bash script)
-    ```
-    findr "package"
-    ```
-- Delete the files that were found (exluding the ones that are not part of the targeted package)
-  ```
-  rm -rf /path
-  ```
