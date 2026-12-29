@@ -83,7 +83,7 @@ fc-cache -fv
 ```
 Restart plasma-shell
 ```
-plasmashell --replace &
+systemctl restart --user plasma-plasmashell
 ```
 --------------------------------------------------------------------------  
 ## Desktop Environment (KDE Plasma)
