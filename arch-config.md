@@ -118,24 +118,7 @@ sudo systemctl enable plasmalogin
   [zram0]
   zram-size = min(ram, 8192)
   ```
-#### - Apply a custom theme to GRUB menu:
-- Create a "themes" directory in /boot/grub directory
-  ```
-  sudo mkdir -p /boot/grub/themes/
-  ```
-- [Download](https://github.com/thesoundsofasun/fedora-everything-config/tree/main/boot/grub2/themes/grub-theme) and copy a theme to /boot/grub/themes
-  ```
-  sudo cp -r grub-theme /boot/grub/themes/
-  ```
-- Edit grub configuration file
-  ```
-  sudo nano /etc/default/grub
-  ```
-- Copy and paste config from [grub](https://github.com/thesoundsofasun/fedora-everything-config/blob/main/etc/default/grub)
-- Rebuild the GRUB Configuration
-  ```
-  sudo update-grub
-  ```
+
 #### - Disable core dumps (/var/lib/systemd/coredump/)
 - Create a config folder for coredumps
   ```
@@ -163,8 +146,8 @@ sudo systemctl enable plasmalogin
 #### - Manage PATHs
 - Add /home/aehaze/.local/bin/ to systemwide PATHs (terminals + desktop/GUI apps):
     ```
-    mkdir -p ~/.local/bin
-    echo 'PATH OVERRIDE=@{HOME}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin' | sudo tee -a /etc/security/pam_env.conf
+    mkdir -p ~/.config/environment.d
+    echo 'PATH=$HOME/.local/bin:$HOME/bin:$PATH' | tee ~/.config/environment.d/10-path.conf
     ```
 --------------------------------------------------------------------------
 ## Package Managers
