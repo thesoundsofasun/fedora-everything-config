@@ -146,8 +146,11 @@ sudo systemctl enable plasmalogin
 #### - Manage PATHs
 - Add /home/aehaze/.local/bin/ to systemwide PATHs (terminals + desktop/GUI apps):
     ```
-    mkdir -p ~/.config/environment.d
-    echo 'PATH=$HOME/.local/bin:$HOME/bin:$PATH' | tee ~/.config/environment.d/10-path.conf
+    echo '
+    if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+    fi
+    export PATH' | tee -a ~/.bash_profile
     ```
 --------------------------------------------------------------------------
 ## Package Managers
