@@ -246,6 +246,16 @@ sudo pacman -S --asdeps ffmpegthumbs kdegraphics-thumbnailers
 ```
 sudo pacman -S btop
 ```
+#### - 🟩 dosfstools (Clearing Dirty bit after unclean shutdown)
+```
+sudo pacman -S dosfstools
+```
+- Usage (Unmounts partition, cleans dirty bit up and mounts it back)
+  ```
+  sudo umount /dev/(FAT32 partition)
+  sudo fsck.fat -a /dev/(FAT32 partition)
+  sudo mount -a
+  ```
 #### - 🟩 Fastfetch (System Information)
 ```
 sudo pacman -S fastfetch
