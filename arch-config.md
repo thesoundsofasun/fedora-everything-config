@@ -337,7 +337,7 @@ Download [rtcqs](https://codeberg.org/rtcqs/rtcqs) and launch **rtcqs.py** termi
  - Fix Preempt RT & Spectre/Meltdown Mitigations
    ```
    sudo mkdir -p /etc/default/grub.d
-   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT preempt=full mitigations=off threadirqs"' | sudo tee /etc/default/grub.d/99-audio.cfg
+   echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT preempt=full mitigations=off"' | sudo tee /etc/default/grub.d/99-audio.cfg
    sudo grub-mkconfig -o /boot/grub/grub.cfg
    ```
 - Set vm.swappiness to 10
